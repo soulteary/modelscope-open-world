@@ -1,7 +1,7 @@
 package user
 
 import (
-	"fmt"
+	"errors"
 
 	"github.com/soulteary/modelscope-open-world/api/modelscope"
 )
@@ -23,7 +23,7 @@ func GetBasicUserInfo(cookies string) (result Info, err error) {
 	}
 
 	if !info.Success {
-		return result, fmt.Errorf(info.Message)
+		return result, errors.New(info.Message)
 	}
 
 	result.Email = info.Data.Email
